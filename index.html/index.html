@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RARANG</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        nav a {
+            color: rgb(239, 135, 250);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            padding: 4rem 1.5rem;
+        }
+
+        .hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            max-width: 700px;
+            padding: 2rem;
+            margin-left: 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4vw, 3.6rem);
+            margin-bottom: 1rem;
+            color: #ffffff;
+            
+        }
+
+        .hero-copy-stack {
+            position: relative;
+            min-height: 120px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-copy-stack p {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #ffffff;
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+            filter: blur(6px);
+            animation: morphText 12s infinite;
+            
+        }
+
+        .hero-copy-stack p:nth-child(1) { animation-delay: 0s; }
+        .hero-copy-stack p:nth-child(2) { animation-delay: 3s; }
+        .hero-copy-stack p:nth-child(3) { animation-delay: 6s; }
+        .hero-copy-stack p:nth-child(4) { animation-delay: 9s; }
+
+        @keyframes morphText {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+                filter: blur(6px);
+            }
+            8%, 24% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+            32%, 100% {
+                opacity: 0;
+                transform: translateY(-15px) scale(0.98);
+                filter: blur(6px);
+            }
+        }
+
+        .hero a {
+            display: inline-block;
+            padding: 0.8rem 1.4rem;
+            background: #38bdf8;
+            color: #fafafb;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .main-showcase {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+            border-radius: 24px;
+            
+        }
+
+        .main-copy {
+            flex: 1;
+        }
+
+        .main-copy h2 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .main-copy-stack {
+            position: relative;
+            min-height: 220px;
+        }
+
+        .main-copy-stack p {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(16px) scale(0.97);
+            filter: blur(6px);
+            animation: mainMorph 16s infinite;
+        }
+
+        .main-copy-stack p:nth-child(1) { animation-delay: 0s; }
+        .main-copy-stack p:nth-child(2) { animation-delay: 3s; }
+        .main-copy-stack p:nth-child(3) { animation-delay: 6s; }
+        .main-copy-stack p:nth-child(4) { animation-delay: 9s; }
+        .main-copy-stack p:nth-child(5) { animation-delay: 12s; }
+
+        @keyframes mainMorph {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(16px) scale(0.97);
+                filter: blur(6px);
+            }
+            8%, 20% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+            28%, 100% {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+                filter: blur(6px);
+            }
+        }
+
+        .main-image {
+            flex: 0 0 320px;
+        }
+
+        .main-image img {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        .video-content-section {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        .video-side {
+            flex: 1;
+        }
+
+        .video-side video {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+        }
+
+        .text-side {
+            flex: 1;
+            padding: 0.5rem 0;
+        }
+
+        .text-side h2 {
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            color: #0f172a;
+            font-size: 2rem;
+        }
+
+        .text-side p {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        #me {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        #me .content-block {
+            flex: 1;
+            text-align: left;
+        }
+
+        #me h3 {
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            color: #0f172a;
+            font-size: 1.6rem;
+        }
+
+        #me p {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        #me .image-block {
+            flex: 0 0 320px;
+        }
+
+        #me .image-block img {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            background: #cc6fd6;
+            color: #f8f5ff;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 700px) {
+            #me {
+                flex-direction: column;
+            }
+
+            #me .image-block {
+                flex-basis: auto;
+                width: 100%;
+            }
+            .video-content-section {
+                flex-direction: column;
+            }
+            .main-showcase {
+                flex-direction: column;
+            }
+
+            .main-image {
+                flex-basis: auto;
+                width: 100%;
+            }
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#home">❤️</a>
+            <a href="#her lips ">RARANG</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <video autoplay loop muted playsinline playbackrate="2">
+            <source src="videoplayback.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1>why her</h1>
+            <div class="hero-copy-stack">
+                <p>Warm, reliable, grounded, and comforting. You bring a sense of strength and stability wherever you go.</p>
+                <p>You bring clarity, calm, and a fresh perspective. You're the kind of person who can brighten someone's day without even trying.</p>
+                <p>Warm, smooth, comforting, and unforgettable. A quiet confidence that makes me feel at home.</p>
+                <p>Like a tulip, you are one of a kind.</p>
+            </div>
+            
+        </div>
+    </header>
+
+    <main>
+        <section class="main-showcase">
+            <div class="main-copy">
+                <h2>Her features</h2>
+                <div class="main-copy-stack">
+                    <p>Her eyes are the first thing that stand out. They're fairly large, almond-shaped, and have a calm, gentle look.</p>
+                    <p>She has noticeable natural eyelashes that make her eyes appear more expressive.</p>
+                    <p>Her eyebrows are naturally full but not overly thick, with a soft arch that suits her face.</p>
+                    <p>Her skin looks smooth and even, with a healthy natural glow.</p>
+                    <p>She has a broad, well-proportioned forehead that gives her face a balanced look.</p>
+                </div>
+            </div>
+            <div class="main-image">
+                <img src="riri.png" alt="Riri">
+            </div>
+        
+        </section>
+        <section class="video-content-section">
+            <div class="video-side">
+                <video autoplay loop muted playsinline playbackrate="2">
+                    <source src="Saintaigo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="text-side">
+                <h2>This is her btw ... 🤭
+                </h2>
+                <img src="sticker_4.webp" alt="https://www.bing.com/images/search?view=detailV2&ccid=MYc57hCZ&id=979BF6C06FB4F6FC2F4FE624E75FCD0FA3D65E30&thid=OIP.MYc57hCZ7VQsrtWS0Ip-IwHaHa&mediaurl=https%3A%2F%2Fs3.getstickerpack.com%2Fstorage%2Fuploads%2Fsticker-pack%2Fmilk-mocha-bear-milkmochabear%2Fsticker_4.png%3F6808477147e44bb9471b707362073b18&cdnurl=https%3A%2F%2Fth.bing.com%2Fth%2Fid%2FR.318739ee1099ed542caed592d08a7e23%3Frik%3DMF7Wow%252fNX%252bck5g%26pid%3DImgRaw%26r%3D0&exph=512&expw=512&q=cute+bear+stickers&ck=0440EAB7C658EB4E9BF7BA2535AEBC84&selectedindex=12&ajaxhist=0&ajaxserp=0&pivotparams=insightsToken%3Dccid_w2%252Bi9nw%252B*cp_9F7CD028FF13FDD60B2E26F858B8CA96*mid_17869B7607136DDCC784314E5941F05FFA72E42B*thid_OIP.w2-i9nw-MCb60zDzMzGTUwHaHa&vt=0&sim=11&iss=VSI&ajaxhist=0&ajaxserp=0&shtc=0&shth=OIP.MYc57hCZ7VQsrtWS0Ip-IwHaHa&shsc=idp&form=EX0050&shid=67ee6e05-8c79-4fca-939b-1bad5b7f7f80&shtp=GetUrl&shtk=U3RpY2tlciBNYWtlciAtIE1pbGsgTW9jaGEgQmVhciBATWlsa21vY2hhYmVhcg%3D%3D&shdk=Rm91bmQgb24gQmluZyBmcm9tIHMzLmdldHN0aWNrZXJwYWNrLmNvbQ%3D%3D&shhk=wZS8kb9W7rBmpjljeLlS7WgdtIJpfhnDcsUbd2V8t5g%3D" style="width: 100px; display: block; margin-bottom: 1rem;">
+            </div>
+        </section>
+        <div id="me">
+            <div class="content-block">
+                <h3>Then there's a guy like me...😭😭  </h3>
+                <p>who notices the little things. The calm, expressive eyes that seem to hold a thousand thoughts, the naturally beautiful eyebrows that frame them perfectly, the soft lashes, the smooth skin, and the gentle features that make you, well... you. You're the kind of person who doesn't need to try to stand out because your uniqueness does that on its own. But what makes you even more special isn't just what people see—it's your mind. You're genuinely smart, thoughtful, and the way you carry yourself says so much. Beauty might catch someone's attention, but your intelligence and the person you are are what make you unforgettable. That's why, to me, you're one of a kind. ❤️</p>
+            </div>
+            <div class="image-block">
+                <img src="telo.png" alt="Screenshot">
+            </div>
+        </div>
+    </main>
+<footer>
+    made by TELO 🤭 <a href="p2.html">View more</a>
+</footer>
+
+</body>
+</html>
